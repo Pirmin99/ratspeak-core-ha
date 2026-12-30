@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratspeak Core</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><h1>Ratspeak Core</h1><span id="phase" class="state" role="status">Starting</span></header>
+  <div id="notice" class="notice" role="alert" hidden></div>
+
+  <section>
+    <h2>Offline Inbox</h2>
+    <p id="inbox-state">Loading…</p>
+    <div id="inbox-details" hidden>
+      <label for="address">Inbox address</label>
+      <div class="row">
+        <input id="address" readonly>
+        <button id="copy" type="button">Copy</button>
+      </div>
+      <p class="hint">In Ratspeak, open Settings → Offline Inbox → Manual and paste this address.</p>
+      <dl>
+        <div><dt>Messages waiting</dt><dd id="messages"></dd></div>
+        <div><dt>Storage used</dt><dd id="storage"></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>Phone access</h2>
+    <p id="phone-state">Loading…</p>
+    <div id="request" class="request" hidden>
+      <p><strong id="request-name"></strong> wants to pair. Approve only if it shows this code:</p>
+      <p id="request-code" class="code"></p>
+      <div class="row">
+        <button id="approve" type="button" class="primary">Approve</button>
+        <button id="refuse" type="button">Refuse</button>
+      </div>
+    </div>
+    <div id="pairing" hidden>
+      <div id="qr-box">
+        <img id="qr" alt="Pairing QR code" width="260" height="260">
+        <p class="hint">On the iPhone or iPad, open Ratspeak Core → Network → Your devices → Computers → Add a device, and scan this code.</p>
+      </div>
+      <p id="countdown"></p>
+      <button id="cancel" type="button">Close pairing</button>
+    </div>
+    <button id="pair" type="button" class="primary" hidden>Add a phone</button>
+    <ul id="phones"></ul>
+  </section>
+
+  <section>
+    <h2>Connections</h2>
+    <ul id="connections"></ul>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

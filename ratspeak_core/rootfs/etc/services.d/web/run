@@ -1,0 +1,4 @@
+#!/command/with-contenv bash
+set -e
+install -d -m 0700 -o ratspeak -g ratspeak /data/app
+exec python3 -I /opt/ratspeak-ha/server.py

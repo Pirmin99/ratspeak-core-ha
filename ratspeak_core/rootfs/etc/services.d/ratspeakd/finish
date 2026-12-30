@@ -1,0 +1,17 @@
+#!/command/with-contenv bash
+# $1: exit code, 256 when killed by the signal in $2.
+code="${1:-0}"
+case "${code}" in
+    0) echo "ratspeakd stopped." ;;
+    3) echo "ERROR: another ratspeakd already uses this data." >&2 ;;
+    4) echo "ERROR: the data was written by a newer Ratspeak Core. Update this app or restore an older backup." >&2 ;;
+    5 | 6) echo "ERROR: the data is from Ratspeak 1.x and was not converted." >&2 ;;
+    10) echo "ERROR: the encryption key of this data is missing (device.key). Restore a complete backup." >&2 ;;
+    11) echo "ERROR: this data is protected by a passcode, which an unattended host cannot enter." >&2 ;;
+    256) echo "ratspeakd was stopped by signal ${2:-?}." ;;
+    *) echo "ERROR: ratspeakd exited with code ${code}." >&2 ;;
+esac
+# Stop the container, so Home Assistant sees it and its watchdog can restart it.
+if [ "${code}" -eq 256 ]; then code=$((128 + ${2:-0})); fi
+echo "${code}" > /run/s6-linux-init-container-results/exitcode
+exec /run/s6/basedir/bin/halt

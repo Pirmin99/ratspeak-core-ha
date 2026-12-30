@@ -1,0 +1,3 @@
+#!/bin/sh
+# s6 starts the page again; the host keeps running meanwhile.
+sleep 3

@@ -1,0 +1,43 @@
+configuration:
+  display_name:
+    name: Display name
+    description: The name other people on the network see for this host.
+  offline_inbox:
+    name: Offline Inbox
+    description: Keep encrypted messages until their recipient comes online.
+  inbox_storage_mb:
+    name: Inbox storage (MB)
+    description: The most space waiting messages may use.
+  inbox_peering:
+    name: Exchange with other inboxes
+    description: Needed to receive messages that senders left at another inbox. It also stores other people's encrypted messages.
+  phone_access:
+    name: Phone access
+    description: Let paired iPhones and iPads open this host's status page. Android is not supported by Ratspeak Core.
+  lan_discovery:
+    name: Local network
+    description: Find Ratspeak devices on your home network automatically.
+  internet_server:
+    name: Internet server
+    description: Connect out to a server, so this host is reachable from elsewhere. Ruby and Emerald are run by Ratspeak.
+  custom_host:
+    name: Custom server address
+    description: Host name or IP address. Only used when Internet server is "custom".
+  custom_port:
+    name: Custom server port
+    description: Only used when Internet server is "custom".
+  tcp_server:
+    name: Incoming TCP connections
+    description: Let your devices connect directly to this host.
+  tcp_port:
+    name: Incoming TCP port
+    description: The port on your Home Assistant machine.
+  tcp_network_name:
+    name: Private network name
+    description: With the passphrase, limits incoming TCP connections to devices that use the same values.
+  tcp_passphrase:
+    name: Private network passphrase
+    description: Set this before you forward the port to the internet.
+  relay:
+    name: Relay for other devices
+    description: Let devices connected to this host reach the rest of the network through it. Uses more bandwidth.

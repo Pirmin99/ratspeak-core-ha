@@ -1,0 +1,5 @@
+#!/command/with-contenv bash
+set -e
+install -d -m 0700 -o ratspeak -g ratspeak /data/ratspeak
+export HOME=/data/ratspeak
+exec s6-setuidgid ratspeak ratspeakd --data-dir /data/ratspeak

@@ -1,0 +1,47 @@
+name: Ratspeak Core
+version: "1.0.3"
+slug: ratspeak_core
+description: Offline Inbox and iPhone access for Ratspeak, always on
+url: https://github.com/ratspeak/ratspeak-core
+arch:
+  - aarch64
+  - amd64
+startup: services
+boot: auto
+init: false
+# Local Network discovery uses multicast, which needs the host's network.
+host_network: true
+ingress: true
+ingress_port: 0
+panel_icon: mdi:message-lock
+panel_title: Ratspeak
+panel_admin: true
+# The database is only consistent on disk while the host is stopped.
+backup: cold
+timeout: 45
+options:
+  display_name: Home Assistant
+  offline_inbox: true
+  inbox_storage_mb: "500"
+  inbox_peering: true
+  phone_access: true
+  lan_discovery: true
+  internet_server: ruby
+  tcp_server: true
+  tcp_port: 4242
+  relay: false
+schema:
+  display_name: str(1,64)
+  offline_inbox: bool
+  inbox_storage_mb: list(100|500|1000|5000)
+  inbox_peering: bool
+  phone_access: bool
+  lan_discovery: bool
+  internet_server: list(none|ruby|emerald|custom)
+  custom_host: str?
+  custom_port: port?
+  tcp_server: bool
+  tcp_port: port
+  tcp_network_name: str?
+  tcp_passphrase: password?
+  relay: bool
